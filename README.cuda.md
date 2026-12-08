@@ -85,18 +85,3 @@ other tests.
 ```bash
 /scratch/yll6162/romio/mpich/example_run_cu_test.sh
 ```
-
-## Gotchas
-
-- **Link against `libromio`, not just `mpicc`.** A test compiled with plain
-  `mpicc foo.c` uses MPICH's built-in, unmodified ROMIO, so the GPU code is
-  never exercised. The old prebuilt `src/mpi/romio/test/coll_test_multi_w_cu`
-  binary has this problem.
-- **`/scratch` is XFS, not Lustre.** The build uses `MIMIC_LUSTRE` /
-  `-DWKL_HECK_LUSTRE` so the Lustre driver (where the GPU code is) runs on a
-  normal file system. In testing it was selected with or without the
-  `lustre:` filename prefix; the commands above pass it to be explicit. The
-  `ROMIO: ADIOI_LUSTRE_WriteStridedColl ...` lines confirm the right path.
-- **`romio-install/` is out of date.** The latest code is only in
-  `src/mpi/romio/.libs/`, which the commands above link via rpath.
-- **Disk space:** `/scratch` is ~96% full.
